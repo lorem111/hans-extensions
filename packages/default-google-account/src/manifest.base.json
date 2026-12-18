@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Default Google Account Switcher",
+  "short_name": "Default Google Account",
+  "version": "1.0.0",
+  "description": "Open Gmail, Drive, Docs, Calendar, Meet and more in your chosen Google account. Zero flicker, no content scripts.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Default Google Account",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://drive.google.com/*",
+    "https://docs.google.com/*",
+    "https://calendar.google.com/*",
+    "https://meet.google.com/*",
+    "https://search.google.com/*",
+    "https://console.cloud.google.com/*",
+    "https://colab.research.google.com/*"
+  ],
+  "minimum_chrome_version": "120",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "default-google-account@hans.ee",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

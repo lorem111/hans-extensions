@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "HF VRAM & llama.cpp Bar",
+  "short_name": "HF VRAM Bar",
+  "version": "1.0.0",
+  "description": "Instant VRAM for IQ4_XS–FP16 + KV cache on Hugging Face model pages, GPU fit badges and 1-click llama-server commands.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "HF VRAM Calculator",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://huggingface.co/*"],
+      "js": ["vram-math.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hf-vram-bar@hans.ee",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

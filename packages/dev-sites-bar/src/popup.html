@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>Dev Sites Status Bar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hdr">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>Dev Sites</h1>
+          <p id="summary" class="sub">Loading…</p>
+        </div>
+      </div>
+      <button id="refresh" class="icon-btn" type="button" title="Refresh all" aria-label="Refresh all">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </button>
+    </header>
+
+    <button id="quick-add" class="btn btn-accent" type="button" disabled>Quick-Add Current Tab</button>
+
+    <form id="add-form" class="add" autocomplete="off" novalidate>
+      <input id="add-url" class="input mono" type="text" placeholder="localhost:4000 or https://dev.example.com" aria-label="Site URL" spellcheck="false" required>
+      <div class="add-row">
+        <input id="add-name" class="input" type="text" placeholder="Label (optional)" aria-label="Label" maxlength="60" spellcheck="false">
+        <button class="btn" type="submit">Add</button>
+      </div>
+    </form>
+
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+    <ul id="list" class="list" aria-label="Monitored sites"></ul>
+    <p id="empty" class="empty" hidden>No sites yet. Add a URL above or quick-add the current tab.</p>
+
+    <label class="card toggle-row" for="hud-toggle">
+      <span class="toggle-text">
+        <span class="toggle-title">Floating status HUD</span>
+        <span class="toggle-sub">Shown on localhost &amp; 127.0.0.1 pages</span>
+      </span>
+      <input id="hud-toggle" class="switch" type="checkbox">
+    </label>
+
+    <footer class="ftr">
+      <span class="mono">polling · 1 min</span>
+      <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

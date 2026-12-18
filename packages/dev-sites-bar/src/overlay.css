@@ -1,0 +1,234 @@
+#dsb-hud-root {
+  all: initial;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  color: #F4F4F5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+#dsb-hud-root[hidden] {
+  display: none !important;
+}
+
+#dsb-hud-root * {
+  all: unset;
+  box-sizing: border-box;
+}
+
+#dsb-hud-root .dsb-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(17, 17, 20, 0.94);
+  border: 1px solid #27272A;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#dsb-hud-root .dsb-bar.dsb-has-offline {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+#dsb-hud-root .dsb-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px 0 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #F4F4F5;
+}
+
+#dsb-hud-root .dsb-toggle:hover,
+#dsb-hud-root .dsb-ic:hover {
+  background: #1C1C21;
+}
+
+#dsb-hud-root .dsb-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+#dsb-hud-root .dsb-count,
+#dsb-hud-root .dsb-ms,
+#dsb-hud-root .dsb-meta {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#dsb-hud-root .dsb-count {
+  font-size: 11px;
+  color: #F4F4F5;
+}
+
+#dsb-hud-root .dsb-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #A1A1AA;
+  font-size: 12px;
+}
+
+#dsb-hud-root .dsb-ic:hover {
+  color: #F4F4F5;
+}
+
+#dsb-hud-root .dsb-toggle:focus-visible,
+#dsb-hud-root .dsb-ic:focus-visible,
+#dsb-hud-root .dsb-row:focus-visible {
+  outline: 2px solid #34D399;
+  outline-offset: 1px;
+}
+
+#dsb-hud-root .dsb-spin {
+  animation: dsb-spin 0.8s linear infinite;
+  color: #34D399;
+}
+
+@keyframes dsb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#dsb-hud-root .dsb-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52525B;
+}
+
+#dsb-hud-root .dsb-dot.dsb-sm {
+  width: 6px;
+  height: 6px;
+}
+
+#dsb-hud-root .dsb-dot.dsb-online {
+  background: #34D399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
+}
+
+#dsb-hud-root .dsb-dot.dsb-offline {
+  background: #F87171;
+}
+
+#dsb-hud-root .dsb-panel {
+  pointer-events: auto;
+  display: block;
+  width: 240px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 8px;
+  background: rgba(17, 17, 20, 0.96);
+  border: 1px solid #27272A;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#dsb-hud-root .dsb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+  border-bottom: 1px solid #27272A;
+  margin-bottom: 4px;
+}
+
+#dsb-hud-root .dsb-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #A1A1AA;
+}
+
+#dsb-hud-root .dsb-meta {
+  font-size: 11px;
+  color: #A1A1AA;
+}
+
+#dsb-hud-root .dsb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#dsb-hud-root .dsb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #F4F4F5;
+  text-decoration: none;
+}
+
+#dsb-hud-root .dsb-row:hover {
+  background: #1C1C21;
+}
+
+#dsb-hud-root .dsb-row.dsb-current {
+  background: rgba(52, 211, 153, 0.08);
+  box-shadow: inset 2px 0 0 #34D399;
+}
+
+#dsb-hud-root .dsb-name {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+#dsb-hud-root .dsb-ms {
+  flex: none;
+  font-size: 11px;
+  color: #A1A1AA;
+}
+
+#dsb-hud-root .dsb-ms.dsb-ms-online {
+  color: #34D399;
+}
+
+#dsb-hud-root .dsb-ms.dsb-ms-offline {
+  color: #F87171;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dsb-hud-root .dsb-spin {
+    animation: none;
+  }
+}
+
+@media print {
+  #dsb-hud-root {
+    display: none !important;
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>Clean URL &amp; Markdown Link Copier</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <h1>Clean URL</h1>
+      </div>
+      <span id="badge" class="badge badge-muted" aria-live="polite">—</span>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <div class="label-row">
+          <span class="label">Original</span>
+        </div>
+        <div id="original" class="url url-original" title="">—</div>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <span class="label">Clean</span>
+          <span id="unsupported" class="hint" hidden>Not a web page — copied as-is</span>
+        </div>
+        <div id="clean" class="url url-clean" title="">—</div>
+      </div>
+      <div id="chips" class="chips" aria-label="Removed parameters"></div>
+    </section>
+
+    <section class="card">
+      <div class="field">
+        <span class="label">Title</span>
+        <div id="title" class="title-preview">—</div>
+      </div>
+      <label class="toggle">
+        <input id="stripTitle" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="toggle-text">Strip site suffix <span class="muted">(“ | LinkedIn”, “ - YouTube”)</span></span>
+      </label>
+    </section>
+
+    <section class="actions">
+      <button id="copyClean" class="btn btn-primary" type="button">Copy Clean URL</button>
+      <button id="copyMd" class="btn" type="button">Copy [Title](url)</button>
+      <button id="copyTabsMd" class="btn" type="button">Copy All Tabs as Markdown</button>
+      <button id="copyTabsUrls" class="btn" type="button">Copy All Clean URLs</button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <footer class="foot">
+      <span class="muted">Local only · no tracking</span>
+      <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+    </footer>
+  </main>
+</body>
+</html>

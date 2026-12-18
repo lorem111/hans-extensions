@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clean Copy for LLMs</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>Clean Copy for LLMs</h1>
+          <p class="sub">webpage &rarr; clean markdown &middot; local</p>
+        </div>
+      </div>
+      <span id="tokenBadge" class="pill">-- tokens</span>
+    </header>
+
+    <div class="meta-bar">
+      <span id="pageTitle" class="page-title">Reading active tab...</span>
+      <span id="statsLine" class="stats">-- words &middot; -- chars</span>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle">
+        <input type="checkbox" id="optFrontmatter" checked>
+        <span>YAML Frontmatter</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optLinks" checked>
+        <span>Keep Links</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optImages">
+        <span>Keep Images</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optSelection">
+        <span>Selection Only</span>
+      </label>
+    </div>
+
+    <div class="preview-wrap">
+      <textarea id="preview" readonly spellcheck="false" placeholder="Extracting clean Markdown..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button id="btnCopy" class="btn primary" type="button">Copy Markdown</button>
+      <button id="btnCopyXml" class="btn" type="button">Copy &lt;doc&gt;</button>
+      <button id="btnDownload" class="btn" type="button">.md</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <span>100% local &middot; zero telemetry</span>
+      <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener noreferrer">hans.ee</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

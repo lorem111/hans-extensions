@@ -1,0 +1,14 @@
+{
+  "name": "hans-extensions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "addons-linter": "^7.12.0"
+  }
+}

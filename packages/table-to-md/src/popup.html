@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>Table to Markdown &amp; CSV</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <div class="brand-text">
+        <h1>Table to Markdown</h1>
+        <p class="sub">MD · CSV · TSV · .csv</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="count" class="badge mono" title="Tables found">0</span>
+      <button id="rescan" class="icon-btn" type="button" title="Rescan page" aria-label="Rescan page">↻</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Options">
+    <div class="row">
+      <label class="switch">
+        <input type="checkbox" id="picker">
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span class="switch-label">On-page picker</span>
+      </label>
+      <div class="seg" role="radiogroup" aria-label="Picker copy format">
+        <button type="button" role="radio" data-format="md" aria-checked="true">MD</button>
+        <button type="button" role="radio" data-format="csv" aria-checked="false">CSV</button>
+        <button type="button" role="radio" data-format="tsv" aria-checked="false">TSV</button>
+      </div>
+    </div>
+    <div class="row opts">
+      <label class="check"><input type="checkbox" id="cleanNumbers"><span>Clean numbers</span></label>
+      <label class="check"><input type="checkbox" id="stripRefs"><span>Strip [1] refs</span></label>
+    </div>
+  </section>
+
+  <main id="list" class="list" aria-live="polite"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span class="muted">Runs locally · no tracking</span>
+    <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+  </footer>
+
+  <script src="table-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

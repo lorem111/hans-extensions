@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>HF VRAM Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>VRAM Calculator</h1>
+        <p class="sub">llama.cpp · GGUF · local LLM</p>
+      </div>
+    </header>
+
+    <label class="field">
+      <span class="lbl">Model name or repo</span>
+      <input id="model" type="text" placeholder="Qwen/Qwen3-30B-A3B-GGUF" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="row2">
+      <label class="field">
+        <span class="lbl">Total params (B)</span>
+        <input id="total" type="number" min="0.01" step="0.1" inputmode="decimal" placeholder="e.g. 27">
+      </label>
+      <label class="field">
+        <span class="lbl">Active (B) · MoE</span>
+        <input id="active" type="number" min="0.01" step="0.1" inputmode="decimal" placeholder="optional">
+      </label>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <span class="lbl">Context</span>
+        <div id="ctx"></div>
+      </div>
+      <div class="field">
+        <span class="lbl">KV cache</span>
+        <div id="kv"></div>
+      </div>
+    </div>
+
+    <details class="adv">
+      <summary>Attention architecture</summary>
+      <div class="row3">
+        <label class="field"><span class="lbl">Layers</span><input id="layers" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label class="field"><span class="lbl">KV heads</span><input id="kvheads" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label class="field"><span class="lbl">Head dim</span><input id="headdim" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div>
+      <p id="archInfo" class="hint"></p>
+    </details>
+
+    <div id="table" class="tablewrap"></div>
+    <p id="moe" class="hint" hidden></p>
+
+    <div id="gpuLabel" class="label"></div>
+    <div id="gpus"></div>
+
+    <div class="label">llama-server</div>
+    <div class="cmd">
+      <code id="cmd"></code>
+      <button id="copy" type="button">Copy</button>
+    </div>
+
+    <a class="full" href="https://www.hans.ee/tools/vram" target="_blank" rel="noopener">Full Multi-GPU Calculator → hans.ee/tools/vram</a>
+
+    <footer class="foot">
+      <span>+1.2 GB CUDA overhead · Mac ≈75% usable</span>
+      <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+    </footer>
+  </main>
+  <script src="vram-math.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

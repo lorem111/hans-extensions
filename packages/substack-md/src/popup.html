@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>substack-md</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">substack-md</span>
+    </div>
+    <span id="platform" class="pill" hidden></span>
+  </header>
+
+  <main>
+    <section id="state-loading" class="state">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Reading article…</span>
+    </section>
+
+    <section id="state-error" class="state error" hidden>
+      <p id="error-title" class="error-title"></p>
+      <p id="error-detail" class="error-detail"></p>
+    </section>
+
+    <section id="content" hidden>
+      <article class="card meta">
+        <div id="m-eyebrow" class="eyebrow"></div>
+        <h1 id="m-title" class="title"></h1>
+        <p id="m-subtitle" class="subtitle" hidden></p>
+        <p id="m-author" class="byline" hidden></p>
+        <a id="m-url" class="url" target="_blank" rel="noopener"></a>
+      </article>
+
+      <p id="paywall" class="notice" hidden>Paywalled post — only the free preview is visible and exported.</p>
+      <p id="thin" class="notice" hidden>Little article text was detected on this page.</p>
+
+      <div class="stats" role="group" aria-label="Article statistics">
+        <div class="stat">
+          <span class="stat-value" id="s-words">0</span>
+          <span class="stat-label">words</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="s-read">0m</span>
+          <span class="stat-label">read time</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="s-tokens">0</span>
+          <span class="stat-label">≈ tokens</span>
+        </div>
+      </div>
+
+      <div class="card opts">
+        <label class="switch-row" for="opt-frontmatter">
+          <span class="opt-text">
+            <span class="opt-title">YAML frontmatter</span>
+            <span class="opt-hint">Obsidian-ready properties block</span>
+          </span>
+          <input type="checkbox" id="opt-frontmatter" role="switch">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row" for="opt-images">
+          <span class="opt-text">
+            <span class="opt-title">Include image links</span>
+            <span class="opt-hint" id="img-hint">Keep ![alt](url) references</span>
+          </span>
+          <input type="checkbox" id="opt-images" role="switch">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <button id="copy" class="btn primary" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="copy-label">Copy Markdown</span>
+      </button>
+
+      <div class="row">
+        <button id="dl-md" class="btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download .md</span>
+        </button>
+        <button id="dl-json" class="btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download .json</span>
+        </button>
+      </div>
+
+      <details class="preview">
+        <summary>Preview</summary>
+        <pre id="preview"></pre>
+      </details>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span id="version" class="ver"></span>
+    <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+  </footer>
+
+  <script src="popup.js" defer></script>
+</body>
+</html>

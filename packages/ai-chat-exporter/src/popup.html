@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=360">
+  <title>AI Chat Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>AI Chat Vault</h1>
+        <p class="sub">Local chat export</p>
+      </div>
+    </div>
+    <span id="badge" class="badge" title="Detected platform">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="badgeText">Scanning…</span>
+    </span>
+  </header>
+
+  <section class="stats" aria-label="Conversation stats">
+    <div class="stat">
+      <span class="stat-label">Turns</span>
+      <span id="statTurns" class="stat-value num">—</span>
+      <span id="statSplit" class="stat-sub num">&nbsp;</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Tokens</span>
+      <span id="statTokens" class="stat-value num">—</span>
+      <span class="stat-sub">estimate</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Size</span>
+      <span id="statSize" class="stat-value num">—</span>
+      <span id="statFile" class="stat-sub">&nbsp;</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <fieldset class="formats">
+      <legend class="label">Format</legend>
+      <label class="opt">
+        <input type="radio" name="format" value="md">
+        <span class="opt-name">Markdown</span>
+        <span class="opt-ext num">.md</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="format" value="obsidian">
+        <span class="opt-name">Obsidian Frontmatter</span>
+        <span class="opt-ext num">.md</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="format" value="json">
+        <span class="opt-name">JSON</span>
+        <span class="opt-ext num">.json</span>
+      </label>
+    </fieldset>
+
+    <label class="toggle">
+      <input type="checkbox" id="assistantOnly" class="switch">
+      <span>Assistant replies only</span>
+    </label>
+  </section>
+
+  <div class="actions">
+    <button id="copyBtn" class="btn primary" type="button" disabled>Copy Export</button>
+    <button id="downloadBtn" class="btn" type="button" disabled>Download File</button>
+  </div>
+
+  <details class="preview" open>
+    <summary>Preview <span id="previewMeta" class="num"></span></summary>
+    <pre id="preview" class="num" tabindex="0"></pre>
+  </details>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <footer class="foot">
+    <button id="rescanBtn" class="link-btn" type="button">Rescan page</button>
+    <a href="https://www.hans.ee/extensions" target="_blank" rel="noopener">hans.ee</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
