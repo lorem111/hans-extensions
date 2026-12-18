@@ -19,5 +19,5 @@
 ## Security & Store Compliance Notes
 - **Zero `<all_urls>` host permissions** across all 8 extensions.
 - **Zero `innerHTML`, `outerHTML`, `eval()`, `new Function()`, `document.write()`, or remote script URLs.**
-- **100% local execution, zero telemetry** — covered by `https://www.hans.ee/extensions/privacy`.
+- **100% local execution, zero telemetry** — covered by `https://www.hans.ee/privacy-extensions`.
 - **Upload pacing note:** Upload all 8 Firefox AMO zips right away; stagger Chrome Web Store uploads (2–3 per week) to avoid automated review throttling.
