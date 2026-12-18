@@ -18,4 +18,4 @@ Stop pasting bloated HTML, navbars, cookie banners, and broken tables into ChatG
 - **Selection-Only Mode & `.md` Download:** Copy just what you highlighted or save the full article as a local `.md` file.
 - **100% Local & Zero Telemetry:** No accounts, no API keys, no remote servers, and minimal permissions (`activeTab`, `scripting`, `storage`).
 
-Source & privacy policy: https://www.hans.ee/extensions | https://www.hans.ee/privacy
+Source & privacy policy: https://www.hans.ee/extensions | https://www.hans.ee/extensions/privacy
