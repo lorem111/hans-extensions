@@ -71,7 +71,8 @@
 #hfvb-root.is-collapsed .hfvb-chev { transform: rotate(-90deg); }
 #hfvb-root.is-collapsed .hfvb-body { display: none; }
 
-#hfvb-root .hfvb-body { padding: 12px 14px 12px; display: grid; gap: 10px; }
+#hfvb-root .hfvb-body { padding: 12px 14px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+#hfvb-root .hfvb-body > * { min-width: 0; }
 
 #hfvb-root .hfvb-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
 #hfvb-root .hfvb-field { display: flex; flex-direction: column; gap: 4px; margin: 0; }
@@ -128,7 +129,7 @@
 #hfvb-root .hfvb-mut { color: var(--hfvb-mut); }
 #hfvb-root .hfvb-warn { color: var(--hfvb-warn); }
 
-#hfvb-root .hfvb-tablewrap { border: 1px solid var(--hfvb-border); border-radius: 10px; overflow: hidden; background: var(--hfvb-card); }
+#hfvb-root .hfvb-tablewrap { border: 1px solid var(--hfvb-border); border-radius: 10px; overflow-x: auto; background: var(--hfvb-card); }
 #hfvb-root .hfvb-table {
   width: 100%;
   margin: 0;
