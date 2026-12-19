@@ -20,14 +20,18 @@ function copyDir(src, dst) {
 function buildManifest(base, target, slug) {
   const m = structuredClone(base);
   m.manifest_version = 3;
-  m.homepage_url = m.homepage_url || `https://www.hans.ee/extensions#${slug}`;
+  m.homepage_url = `https://github.com/lorem111/hans-extensions/tree/main/packages/${slug}`;
+  if (slug === "hf-vram-bar") m.homepage_url = "https://www.hans.ee/tools/vram";
   m.author = "Hans Kärtner (hans.ee)";
 
   if (target === "firefox") {
     m.browser_specific_settings = {
       gecko: {
         id: `${slug}@hans.ee`,
-        strict_min_version: "128.0"
+        strict_min_version: "140.0",
+        data_collection_permissions: {
+          required: ["none"]
+        }
       }
     };
     if (m.background && m.background.service_worker) {
