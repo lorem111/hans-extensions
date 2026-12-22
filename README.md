@@ -2,7 +2,7 @@
 
 Eight small, zero-tracking Manifest V3 browser extensions built for **Chrome** and **Firefox** — open-source, zero external dependencies, minimal permissions, and passing Mozilla `addons-linter` with `0 errors, 0 warnings`.
 
-Live directory & privacy policy: **https://www.hans.ee/extensions** · **https://www.hans.ee/privacy-extensions**
+Tools & projects: **[hans.ee/tools](https://www.hans.ee/tools)** · **[Local LLM VRAM Calculator](https://www.hans.ee/tools/vram)** · **[Projects](https://www.hans.ee/projects)** · **[Privacy Policy](https://www.hans.ee/privacy-extensions)**
 
 | # | Slug | Name | Permissions | Chrome + Firefox Zips |
 |---|---|---|---|---|
